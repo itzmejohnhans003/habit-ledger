@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Habit Ledger" />
+  <title>Habit Ledger</title>
+  <link rel="manifest" href="manifest.webmanifest?v=20260610" />
+  <link rel="icon" href="icons/icon-192.svg?v=20260610" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg?v=20260610" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20260610" />
+</head>
+<body>
+  <div class="page-backdrop"></div>
+  <div class="page-glow page-glow-a"></div>
+  <div class="page-glow page-glow-b"></div>
+
+  <div class="app-frame">
+    <aside class="sidebar surface-card" aria-label="Desktop navigation">
+      <div class="brand-block">
+        <div class="brand-mark">HL</div>
+        <div>
+          <p class="label-text">Habit Ledger</p>
+          <h1>Daily discipline</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link is-active" href="#today">Today</a>
+        <a class="nav-link" href="#habits">Habits</a>
+        <a class="nav-link" href="#calendar">Calendar</a>
+        <a class="nav-link" href="#statistics">Stats</a>
+        <a class="nav-link" href="#settings">Settings</a>
+      </nav>
+
+      <section class="sidebar-card">
+        <div class="sidebar-row">
+          <p class="label-text">Level progress</p>
+          <span id="levelBadge" class="status-pill">Level 1</span>
+        </div>
+        <h2 id="levelTitle">Beginner</h2>
+        <p id="levelCopy" class="support-text">Complete habits to gain XP and level up.</p>
+        <div class="level-bar">
+          <span id="levelBarFill" class="level-bar-fill"></span>
+        </div>
+        <div class="sidebar-row sidebar-meta">
+          <strong id="levelXpValue">0 XP</strong>
+          <span id="levelXpNext">100 XP to next level</span>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <p class="label-text">Consistency insight</p>
+        <p id="sidebarInsightText" class="support-text">Every streak starts with Day 1. Focus on one clean win today.</p>
+      </section>
+    </aside>
+
+    <main class="main-column">
+      <section id="today" class="today-shell">
+        <article class="hero-card surface-card">
+          <div class="hero-top">
+            <div>
+              <p id="heroGreeting" class="hero-greeting">Good morning, Ayush</p>
+              <h2>Today's Mission</h2>
+              <p id="heroDate" class="support-text">Today</p>
+            </div>
+            <button id="openCreateButton" class="primary-button hero-add-button desktop-only" type="button">Add Habit</button>
+          </div>
+
+          <div class="streak-card">
+            <div>
+              <p id="heroCurrentStreak" class="streak-title">🔥 0 Day Streak</p>
+              <p class="streak-caption">Don't break the chain.</p>
+            </div>
+            <div class="streak-meta">
+              <span id="heroLongestStreak">Longest: 0 Days</span>
+              <span id="heroCompletedSummary">0 of 0 done</span>
+            </div>
+          </div>
+
+          <div class="today-overview">
+            <article class="ring-card">
+              <div class="progress-ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="ring-track" cx="80" cy="80" r="62"></circle>
+                  <circle id="progressRingFill" class="ring-fill" cx="80" cy="80" r="62"></circle>
+                </svg>
+                <div class="ring-center">
+                  <strong id="progressRingValue">0%</strong>
+                  <span id="progressRingCaption">Progress</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="mission-grid">
+              <article class="metric-card">
+                <span>Habits</span>
+                <strong id="heroHabitsValue">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Completed</span>
+                <strong id="heroCompletedValue">0</strong>
+              </article>
+              <article class="metric-card">
+                <span>Progress</span>
+                <strong id="heroProgressValue">0%</strong>
+              </article>
+              <article class="metric-card score-card">
+                <span>Daily score</span>
+                <strong id="dailyScoreValue">0</strong>
+                <p id="dailyScoreText" class="metric-note">Start small. Complete just one habit today.</p>
+              </article>
+            </div>
+          </div>
+        </article>
+
+        <section id="habits" class="panel surface-card today-habits-panel">
+          <div class="section-head section-head-compact">
+            <div>
+              <p class="label-text">Today's Habits</p>
+              <h3>Quick daily check-in</h3>
+            </div>
+            <button id="openCreateButtonInline" class="ghost-button tablet-up-only" type="button">Add Habit</button>
+          </div>
+
+          <div class="today-summary-bar">
+            <div class="today-summary-copy">
+              <strong id="todayDoneCount">0 of 0 done</strong>
+              <p id="todayMotivationText" class="support-text">Open the app, finish a habit, protect the streak.</p>
+            </div>
+            <div class="today-progress-bar">
+              <span id="todayProgressBarFill" class="today-progress-bar-fill"></span>
+            </div>
+          </div>
+
+          <div id="habitList" class="habit-list"></div>
+          <p id="emptyState" class="empty-state">No habits yet. Tap the add button to create your first one.</p>
+        </section>
+      </section>
+
+      <section id="calendar" class="panel surface-card">
+        <div class="section-head">
+          <div>
+            <p class="label-text">Calendar</p>
+            <h3>Consistency over the last 35 days</h3>
+          </div>
+          <div class="calendar-metrics">
+            <article class="mini-metric">
+              <span>Range</span>
+              <strong id="calendarRange">Range</strong>
+            </article>
+            <article class="mini-metric">
+              <span>Consistency</span>
+              <strong id="calendarConsistency">0%</strong>
+            </article>
+            <article class="mini-metric">
+              <span>Productivity</span>
+              <strong id="calendarProductivity">0</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="heatmap-shell">
+          <div class="weekday-rail" aria-hidden="true">
+            <span>Mon</span>
+            <span>Wed</span>
+            <span>Fri</span>
+          </div>
+          <div id="heatmapGrid" class="heatmap-grid"></div>
+        </div>
+        <p id="heatmapCaption" class="support-text">Tap or hover a day to see date, completed habits, completion percentage, and productivity score.</p>
+      </section>
+
+      <section id="statistics" class="panel surface-card">
+        <div class="section-head">
+          <div>
+            <p class="label-text">Stats</p>
+            <h3>Secondary insights</h3>
+          </div>
+        </div>
+
+        <div id="statsGrid" class="stats-grid"></div>
+
+        <article class="insight-card">
+          <p class="label-text">What this means</p>
+          <h4>Consistency Insight</h4>
+          <p id="insightText" class="support-text">Every streak starts with Day 1. Focus on one clean win today.</p>
+        </article>
+
+        <article class="projection-card">
+          <p class="label-text">If you continue like this</p>
+          <h4>Future projection</h4>
+          <div class="projection-list">
+            <p>In 30 days: <strong id="projectionThirty">0</strong> positive actions</p>
+            <p>In 6 months: <strong id="projectionSixMonths">0</strong> positive actions</p>
+            <p>In 1 year: <strong id="projectionYear">0</strong> positive actions</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel surface-card" id="badges">
+        <div class="section-head">
+          <div>
+            <p class="label-text">Badges</p>
+            <h3>Streak milestones</h3>
+          </div>
+        </div>
+
+        <div id="badgeGrid" class="badge-grid"></div>
+      </section>
+
+      <section id="settings" class="panel surface-card">
+        <div class="section-head">
+          <div>
+            <p class="label-text">Settings</p>
+            <h3>Install and reset</h3>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <button id="installButton" class="ghost-button hidden" type="button">Install App</button>
+          <button id="resetTodayButton" class="ghost-button" type="button">Clear Today</button>
+          <button id="resetAllButton" class="danger-button" type="button">Reset All Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button id="mobileFab" class="mobile-fab" type="button" aria-label="Add habit">+</button>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a class="bottom-link is-active" href="#today">
+      <span class="bottom-icon" aria-hidden="true">●</span>
+      <span>Today</span>
+    </a>
+    <a class="bottom-link" href="#habits">
+      <span class="bottom-icon" aria-hidden="true">✓</span>
+      <span>Habits</span>
+    </a>
+    <a class="bottom-link" href="#calendar">
+      <span class="bottom-icon" aria-hidden="true">□</span>
+      <span>Calendar</span>
+    </a>
+    <a class="bottom-link" href="#statistics">
+      <span class="bottom-icon" aria-hidden="true">◔</span>
+      <span>Stats</span>
+    </a>
+    <a class="bottom-link" href="#settings">
+      <span class="bottom-icon" aria-hidden="true">≡</span>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div id="habitModal" class="modal-shell hidden" aria-hidden="true">
+    <div id="modalBackdrop" class="modal-backdrop"></div>
+    <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+      <div class="modal-handle"></div>
+      <div class="modal-head">
+        <div>
+          <p class="label-text">Habit details</p>
+          <h3 id="habitModalTitle">Add Habit</h3>
+        </div>
+        <button id="closeModalButton" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+
+      <form id="habitForm" class="modal-form">
+        <label class="field">
+          <span>Habit name</span>
+          <input id="habitNameInput" type="text" maxlength="50" placeholder="Read 10 pages" autocomplete="off" required />
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Icon</span>
+            <input id="habitIconInput" type="text" maxlength="4" placeholder="📚" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <input id="habitCategoryInput" type="text" maxlength="24" placeholder="Health" autocomplete="off" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Daily goal</span>
+          <input id="habitGoalInput" type="number" min="1" max="12" step="1" value="1" required />
+        </label>
+
+        <div class="icon-presets" aria-label="Icon suggestions">
+          <button class="icon-chip" type="button" data-icon="📚">📚</button>
+          <button class="icon-chip" type="button" data-icon="💧">💧</button>
+          <button class="icon-chip" type="button" data-icon="🏃">🏃</button>
+          <button class="icon-chip" type="button" data-icon="🧘">🧘</button>
+          <button class="icon-chip" type="button" data-icon="💼">💼</button>
+          <button class="icon-chip" type="button" data-icon="🍎">🍎</button>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelModalButton" class="ghost-button" type="button">Cancel</button>
+          <button id="formSubmitButton" class="primary-button" type="submit">Save Habit</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <div>
+      <strong id="toastTitle">+10 XP</strong>
+      <p id="toastText">Streak protected</p>
+    </div>
+    <button id="undoButton" class="toast-button" type="button">Undo</button>
+  </div>
+
+  <template id="habitCardTemplate">
+    <article class="habit-card">
+      <button class="habit-tap-area" type="button">
+        <div class="habit-main">
+          <div class="habit-icon"></div>
+          <div class="habit-copy">
+            <div class="habit-title-row">
+              <h4 class="habit-name"></h4>
+              <span class="habit-status status-pill"></span>
+            </div>
+            <div class="habit-meta">
+              <span class="habit-category"></span>
+              <span class="habit-streak"></span>
+              <span class="habit-goal"></span>
+            </div>
+          </div>
+        </div>
+        <div class="habit-progress">
+          <div class="habit-progress-row">
+            <span class="habit-progress-text"></span>
+            <span class="habit-progress-meta"></span>
+          </div>
+          <div class="mini-progress">
+            <span class="mini-progress-fill"></span>
+          </div>
+        </div>
+      </button>
+
+      <div class="habit-actions">
+        <label class="complete-toggle">
+          <input class="habit-check-input" type="checkbox" />
+          <span class="complete-ui"></span>
+          <span>Complete</span>
+        </label>
+        <button class="chip-button" type="button" data-action="edit">Edit</button>
+        <button class="chip-button danger-chip" type="button" data-action="delete">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js?v=20260610"></script>
+</body>
+</html>
